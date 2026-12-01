@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Cap sur la Belgique — Jeu éducatif (Provinces, Régions et Communautés)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ece0fa;
+      --tertiary: #0096cc;
+      --tertiary-container: #dcf4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #d96a00;
+      --warning-container: #ffedd5;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Map region colors */
+      --map-sea: #d9f1fc;
+      --map-neighbor: #f3eaf5;
+      --map-flandre: #e1f4fc;
+      --map-wallonie: #fce4f2;
+      --map-bruxelles: #efe4fc;
+      --map-stroke: #8c7296;
+      --map-target: #c2207f;
+      --map-done: #bbf7d0;
+      --map-done-stroke: #15803d;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --shadow-focus: 0 0 0 3px rgb(194 32 127 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 1.2em;
+      line-height: 1;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      animation: cardEnter var(--dur-long) var(--ease-bounce) both;
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--shadow-grape);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-active-nav {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .tag-sky {
+      border-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Inputs */
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .input-pill, .select-pill {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-pill {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .input-pill:focus, .select-pill:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-focus);
+    }
+    .input-error {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+    .error-msg {
+      color: var(--error);
+      font-weight: 600;
+      font-size: var(--label-size);
+      min-height: 1.2em;
+    }
+
+    /* Welcome / Start screen layout */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .avatar-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .avatar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .avatar-chip:hover { transform: var(--pop-scale); }
+    .avatar-chip[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .mission-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mission-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+    .mission-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Game HUD & Stepper */
+    .hud-card {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+    }
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-pill .stat-val { color: var(--primary); }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-pill:hover { transform: var(--pop-scale); }
+    .stage-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .stage-pill.is-done {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Quiz / Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      animation: cardEnter var(--dur-short) var(--ease-bounce) both;
+    }
+    .feedback-ok {
+      background: var(--positive-container);
+      color: var(--on-surface);
+      border: 2px solid var(--positive);
+    }
+    .feedback-ko {
+      background: var(--error-container);
+      color: var(--on-surface);
+      border: 2px solid var(--error);
+    }
+
+    /* Stage 2: Interactive Belgium Map + Chefs-lieux */
+    .map-challenge-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .map-frame {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 360px;
+    }
+    .belgium-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--rounded);
+    }
+    .svg-sea { fill: var(--map-sea); }
+    .svg-neighbor {
+      fill: var(--map-neighbor);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+    }
+    .svg-neighbor-label {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+    .svg-province {
+      stroke: var(--map-stroke);
+      stroke-width: 2;
+      stroke-linejoin: round;
+      cursor: pointer;
+      transition: fill var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .svg-province.reg-flandre { fill: var(--map-flandre); }
+    .svg-province.reg-wallonie { fill: var(--map-wallonie); }
+    .svg-province.reg-bruxelles { fill: var(--map-bruxelles); }
+    .svg-province:hover {
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+    .svg-province.is-done {
+      fill: var(--map-done);
+      stroke: var(--map-done-stroke);
+    }
+    .svg-province.is-target {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 3.5;
+    }
+    .svg-prov-label {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 11px;
+      pointer-events: none;
+      text-anchor: middle;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+    .dot-flandre { background: var(--tertiary); }
+    .dot-wallonie { background: var(--primary); }
+    .dot-bruxelles { background: var(--secondary); }
+    .dot-done { background: var(--positive); }
+
+    .cheflieu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Stage 3: Sorting Regions vs Communautés */
+    .sorter-stage {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .sorter-prompt-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+    .sorter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .bucket-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .bucket-card.bucket-comm { box-shadow: var(--shadow-grape); }
+    .sorted-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Stage 5 / Results & Leaderboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .kpi-val {
+      font-weight: 900;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.accent { color: var(--primary); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+    .score-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-md);
+    }
+    .score-table td {
+      padding: var(--space-md);
+      vertical-align: middle;
+    }
+    .score-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .rank-1 { background: var(--warning-container); color: var(--warning); }
+    .rank-2 { background: var(--secondary-container); color: var(--secondary); }
+    .rank-3 { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .controls-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Memo / Mindmap reference drawer */
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .memo-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .memo-box ul {
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-lg);
+    }
+
+    /* Utility */
+    .hidden { display: none !important; }
+    .stack-sm { display: grid; gap: var(--space-sm); }
+    .stack-md { display: grid; gap: var(--space-md); }
+    .stack-lg { display: grid; gap: var(--space-lg); }
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .cheflieu-grid { grid-template-columns: 1fr; }
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 820px) {
+      .welcome-grid,
+      .map-challenge-grid,
+      .buckets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .hero-panel { padding: var(--space-lg); }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-pill" aria-hidden="true">
+          <span class="material-symbols-outlined">explore</span>
+        </span>
+        <div>
+          <div class="brand-title">Cap sur la Belgique</div>
+          <div class="kicker">Provinces, chefs-lieux, régions et communautés</div>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Navigation principale">
+        <button type="button" id="nav-home" class="btn btn-soft btn-active-nav" onclick="switchView('home')">
+          <span class="material-symbols-outlined" aria-hidden="true">person_play</span>
+          <span>Accueil</span>
+        </button>
+        <button type="button" id="nav-game" class="btn btn-soft" onclick="switchView('game')">
+          <span class="material-symbols-outlined" aria-hidden="true">stadia_controller</span>
+          <span>Jeu</span>
+        </button>
+        <button type="button" id="nav-memo" class="btn btn-soft" onclick="switchView('memo')">
+          <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+          <span>Mémo Géo</span>
+        </button>
+        <button type="button" id="nav-leaderboard" class="btn btn-secondary" onclick="switchView('leaderboard')">
+          <span class="material-symbols-outlined" aria-hidden="true">trophy</span>
+          <span>Scores (<span id="leaderboard-count" class="tabular">0</span>)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: ÉCRAN DE DÉMARRAGE -->
+    <section id="view-home" class="hero-panel">
+      <div class="welcome-grid">
+        <div class="stack-lg">
+          <div class="stack-sm">
+            <span class="badge">
+              <span class="material-symbols-outlined" aria-hidden="true">school</span>
+              Mission Géographie de Belgique
+            </span>
+            <h1 class="display">Prêt à explorer la <em>Belgique</em> ?</h1>
+            <p class="muted">
+              Relève les 4 défis interactifs sur les provinces, les chefs-lieux, les régions et les communautés pour inscrire ton record au tableau des champions !
+            </p>
+          </div>
+
+          <form id="start-form" class="stack-md" onsubmit="handleStartGame(event)" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="player-name-input">Ton prénom et nom (obligatoire)</label>
+                <input id="player-name-input" class="input-pill" type="text" maxlength="40" autocomplete="name" placeholder="Ex. : Léa Janssens" oninput="clearStartError()">
+              </div>
+              <div class="field">
+                <label for="player-group-input">Ta classe ou groupe (facultatif)</label>
+                <input id="player-group-input" class="input-pill" type="text" maxlength="24" placeholder="Ex. : 6e primaire B">
+              </div>
+            </div>
+            <div id="start-error" class="error-msg" role="alert"></div>
+
+            <div class="field">
+              <label>Choisis ton badge d’explorateur</label>
+              <div id="avatar-picker" class="avatar-grid" role="group" aria-label="Choix du badge">
+                <button type="button" class="avatar-chip" data-avatar="explore" aria-pressed="true" onclick="selectAvatar('explore', this)">
+                  <span class="material-symbols-outlined" aria-hidden="true">explore</span> Boussole
+                </button>
+                <button type="button" class="avatar-chip" data-avatar="rocket_launch" aria-pressed="false" onclick="selectAvatar('rocket_launch', this)">
+                  <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span> Fusée
+                </button>
+                <button type="button" class="avatar-chip" data-avatar="star" aria-pressed="false" onclick="selectAvatar('star', this)">
+                  <span class="material-symbols-outlined" aria-hidden="true">star</span> Étoile
+                </button>
+                <button type="button" class="avatar-chip" data-avatar="castle" aria-pressed="false" onclick="selectAvatar('castle', this)">
+                  <span class="material-symbols-outlined" aria-hidden="true">castle</span> Château
+                </button>
+                <button type="button" class="avatar-chip" data-avatar="emoji_events" aria-pressed="false" onclick="selectAvatar('emoji_events', this)">
+                  <span class="material-symbols-outlined" aria-hidden="true">emoji_events</span> Couronne
+                </button>
+                <button type="button" class="avatar-chip" data-avatar="pets" aria-pressed="false" onclick="selectAvatar('pets', this)">
+                  <span class="material-symbols-outlined" aria-hidden="true">pets</span> Lion
+                </button>
+              </div>
+            </div>
+
+            <div class="row-wrap">
+              <button type="submit" class="btn btn-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+                <span>Commencer la partie</span>
+              </button>
+              <button type="button" id="resume-btn" class="btn btn-soft hidden" onclick="resumeActiveGame()">
+                <span class="material-symbols-outlined" aria-hidden="true">fast_forward</span>
+                <span>Reprendre la partie de <span id="resume-name"></span></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-grape stack-md">
+          <div class="kicker">Programme de la partie (34 points max)</div>
+          <h2 class="section-title">Les 4 <em>épreuves</em> du parcours</h2>
+          <div class="mission-list">
+            <div class="mission-item">
+              <span class="mission-num">1</span>
+              <div>
+                <strong>Quiz Éclair &amp; Vrai/Faux</strong>
+                <p class="muted">8 questions sur les frontières, les 3 régions, les lieux célèbres et la population.</p>
+              </div>
+            </div>
+            <div class="mission-item">
+              <span class="mission-num">2</span>
+              <div>
+                <strong>Carte &amp; Chefs-Lieux</strong>
+                <p class="muted">Associe les 10 provinces belges à leur chef-lieu directement sur la carte interactive.</p>
+              </div>
+            </div>
+            <div class="mission-item">
+              <span class="mission-num">3</span>
+              <div>
+                <strong>Régions vs Communautés</strong>
+                <p class="muted">Trie 10 compétences politiques (transports, enseignement, santé, économie…).</p>
+              </div>
+            </div>
+            <div class="mission-item">
+              <span class="mission-num">4</span>
+              <div>
+                <strong>Devinettes des Provinces</strong>
+                <p class="muted">6 énigmes géographiques à résoudre pour décrocher le diplôme final !</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: JEU INTERACTIF -->
+    <section id="view-game" class="stack-lg hidden">
+      <!-- HUD -->
+      <div class="hud-card">
+        <div class="hud-top">
+          <div class="row-wrap">
+            <span class="badge">
+              <span id="hud-avatar" class="material-symbols-outlined" aria-hidden="true">explore</span>
+              <span id="hud-player-name">Joueur</span>
+            </span>
+            <span id="hud-player-group" class="tag hidden"></span>
+          </div>
+
+          <div class="hud-stats">
+            <div class="stat-pill">
+              <span class="material-symbols-outlined" aria-hidden="true">stars</span>
+              <span>Score : <span id="hud-score" class="stat-val">0</span> / 34</span>
+            </div>
+            <div class="stat-pill">
+              <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
+              <span>Série : <span id="hud-streak" class="stat-val">0</span></span>
+            </div>
+            <button type="button" class="btn btn-quiet" onclick="switchView('home')">
+              <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+              <span>Changer de joueur</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="Progression dans le jeu">
+          <div id="hud-progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="stage-pills" role="tablist" aria-label="Épreuves du jeu">
+          <button type="button" id="tab-stage-1" class="stage-pill is-active" onclick="goToStage(1)">1. Quiz Éclair</button>
+          <button type="button" id="tab-stage-2" class="stage-pill" onclick="goToStage(2)">2. Carte &amp; Chefs-lieux</button>
+          <button type="button" id="tab-stage-3" class="stage-pill" onclick="goToStage(3)">3. Régions vs Communautés</button>
+          <button type="button" id="tab-stage-4" class="stage-pill" onclick="goToStage(4)">4. Devinettes</button>
+          <button type="button" id="tab-stage-5" class="stage-pill" onclick="goToStage(5)">Bilan final</button>
+        </div>
+      </div>
+
+      <!-- ÉPREUVE 1 : QUIZ ÉCLAIR -->
+      <div id="stage-1" class="card stack-lg">
+        <div class="row-between">
+          <div>
+            <div class="kicker">Épreuve 1 sur 4</div>
+            <h2 class="section-title">Quiz Éclair &amp; <em>Vrai / Faux</em></h2>
+          </div>
+          <span id="quiz-counter" class="tag">Question 1 / 8</span>
+        </div>
+
+        <div id="quiz-body" class="stack-md"></div>
+      </div>
+
+      <!-- ÉPREUVE 2 : CARTE & CHEFS-LIEUX -->
+      <div id="stage-2" class="card card-sky stack-lg hidden">
+        <div class="row-between">
+          <div>
+            <div class="kicker">Épreuve 2 sur 4</div>
+            <h2 class="section-title">Associe chaque province à son <em>chef-lieu</em></h2>
+          </div>
+          <span id="map-counter" class="tag tag-sky">0 / 10 provinces</span>
+        </div>
+
+        <div class="map-challenge-grid">
+          <div class="map-frame">
+            <svg id="belgium-map" class="belgium-svg" viewBox="0 0 640 500" role="img" aria-label="Carte interactive des provinces de Belgique">
+              <!-- Mer du Nord -->
+              <polygon class="svg-sea" points="0,0 245,0 215,75 145,72 65,115 0,145" />
+              <text x="64" y="46" class="svg-neighbor-label">Mer du Nord</text>
+
+              <!-- Pays limitrophes -->
+              <polygon class="svg-neighbor" points="245,0 560,0 535,165 475,145 445,85 355,65 265,42 235,78 215,75" />
+              <text x="370" y="34" class="svg-neighbor-label">Pays-Bas</text>
+
+              <polygon class="svg-neighbor" points="560,0 640,0 640,320 525,295 555,245 535,165" />
+              <text x="556" y="130" class="svg-neighbor-label">Allemagne</text>
+
+              <polygon class="svg-neighbor" points="525,295 640,320 640,500 475,470 495,435 505,365" />
+              <text x="524" y="405" class="svg-neighbor-label">Grand-Duché</text>
+              <text x="524" y="422" class="svg-neighbor-label">de Lux.</text>
+
+              <polygon class="svg-neighbor" points="0,145 65,115 75,225 145,285 235,345 295,425 330,415 395,455 475,470 475,500 0,500" />
+              <text x="88" y="395" class="svg-neighbor-label">France</text>
+
+              <!-- 10 Provinces + Bruxelles-Capitale -->
+              <polygon id="prov-flandre-occ" class="svg-province reg-flandre" tabindex="0" role="button" aria-label="Flandre occidentale" points="65,115 145,72 165,125 155,215 125,250 75,225" onclick="selectMapProvince('flandre-occ')" onkeydown="handleMapKey(event, 'flandre-occ')" />
+              <polygon id="prov-flandre-ori" class="svg-province reg-flandre" tabindex="0" role="button" aria-label="Flandre orientale" points="145,72 235,78 250,145 218,215 155,215 165,125" onclick="selectMapProvince('flandre-ori')" onkeydown="handleMapKey(event, 'flandre-ori')" />
+              <polygon id="prov-anvers" class="svg-province reg-flandre" tabindex="0" role="button" aria-label="Anvers" points="235,78 265,42 355,65 375,118 335,165 250,145" onclick="selectMapProvince('anvers')" onkeydown="handleMapKey(event, 'anvers')" />
+              <polygon id="prov-limbourg" class="svg-province reg-flandre" tabindex="0" role="button" aria-label="Limbourg" points="355,65 445,85 475,145 445,205 365,205 335,165 375,118" onclick="selectMapProvince('limbourg')" onkeydown="handleMapKey(event, 'limbourg')" />
+              <polygon id="prov-brabant-flamand" class="svg-province reg-flandre" tabindex="0" role="button" aria-label="Brabant flamand" points="218,215 250,145 335,165 365,205 355,235 285,235 215,235" onclick="selectMapProvince('brabant-flamand')" onkeydown="handleMapKey(event, 'brabant-flamand')" />
+              <polygon id="prov-bruxelles" class="svg-province reg-bruxelles" points="260,185 295,185 295,215 260,215" />
+              <polygon id="prov-brabant-wallon" class="svg-province reg-wallonie" tabindex="0" role="button" aria-label="Brabant wallon" points="215,235 285,235 355,235 350,272 255,275 225,260" onclick="selectMapProvince('brabant-wallon')" onkeydown="handleMapKey(event, 'brabant-wallon')" />
+              <polygon id="prov-hainaut" class="svg-province reg-wallonie" tabindex="0" role="button" aria-label="Hainaut" points="125,250 155,215 218,215 215,235 225,260 255,275 275,355 295,425 235,345 145,285" onclick="selectMapProvince('hainaut')" onkeydown="handleMapKey(event, 'hainaut')" />
+              <polygon id="prov-namur" class="svg-province reg-wallonie" tabindex="0" role="button" aria-label="Namur" points="255,275 350,272 378,315 365,395 330,415 295,425 275,355" onclick="selectMapProvince('namur')" onkeydown="handleMapKey(event, 'namur')" />
+              <polygon id="prov-liege" class="svg-province reg-wallonie" tabindex="0" role="button" aria-label="Liège" points="355,235 365,205 445,205 475,145 535,165 555,245 525,295 445,305 378,315 350,272" onclick="selectMapProvince('liege')" onkeydown="handleMapKey(event, 'liege')" />
+              <polygon id="prov-luxembourg" class="svg-province reg-wallonie" tabindex="0" role="button" aria-label="Luxembourg" points="378,315 445,305 525,295 505,365 495,435 475,470 395,455 365,395" onclick="selectMapProvince('luxembourg')" onkeydown="handleMapKey(event, 'luxembourg')" />
+
+              <!-- Labels des provinces -->
+              <text x="116" y="168" class="svg-prov-label">Fl. occ.</text>
+              <text x="200" y="148" class="svg-prov-label">Fl. ori.</text>
+              <text x="305" y="108" class="svg-prov-label">Anvers</text>
+              <text x="415" y="146" class="svg-prov-label">Limbourg</text>
+              <text x="315" y="198" class="svg-prov-label">Br. fl.</text>
+              <text x="277" y="204" class="svg-prov-label">BXL</text>
+              <text x="288" y="258" class="svg-prov-label">Br. w.</text>
+              <text x="205" y="302" class="svg-prov-label">Hainaut</text>
+              <text x="322" y="346" class="svg-prov-label">Namur</text>
+              <text x="455" y="255" class="svg-prov-label">Liège</text>
+              <text x="442" y="390" class="svg-prov-label">Luxembourg</text>
+            </svg>
+
+            <div class="map-legend">
+              <span class="badge"><span class="legend-dot dot-flandre"></span> Région flamande (5)</span>
+              <span class="badge"><span class="legend-dot dot-wallonie"></span> Région wallonne (5)</span>
+              <span class="badge"><span class="legend-dot dot-bruxelles"></span> Bruxelles-Capitale</span>
+              <span class="badge"><span class="legend-dot dot-done"></span> Validée</span>
+            </div>
+          </div>
+
+          <div class="card-wrapper stack-md">
+            <div id="map-prompt-box" class="memo-box stack-sm">
+              <div class="kicker">Province sélectionnée</div>
+              <h3 id="map-target-name" class="subhead">Flandre occidentale</h3>
+              <p id="map-target-region" class="muted">Région flamande — Clique sur son chef-lieu ci-dessous :</p>
+            </div>
+
+            <div id="cheflieu-buttons" class="cheflieu-grid"></div>
+            <div id="map-feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉPREUVE 3 : COMPÉTENCES RÉGIONS VS COMMUNAUTÉS -->
+      <div id="stage-3" class="card card-grape stack-lg hidden">
+        <div class="row-between">
+          <div>
+            <div class="kicker">Épreuve 3 sur 4</div>
+            <h2 class="section-title">Qui décide quoi ? <em>Régions</em> et Communautés</h2>
+          </div>
+          <span id="sorter-counter" class="tag">0 / 10 classées</span>
+        </div>
+
+        <p class="muted">
+          Rappel : les <strong>Régions</strong> s’occupent du <strong>territoire</strong> (routes, économie, nature…), tandis que les <strong>Communautés</strong> s’occupent des <strong>personnes</strong> (langue, culture, école, santé…).
+        </p>
+
+        <div id="sorter-stage" class="sorter-stage">
+          <div id="sorter-card-area" class="sorter-prompt-card"></div>
+
+          <div class="buckets-grid">
+            <div class="bucket-card">
+              <div class="row-between">
+                <h3 class="subhead">Régions (Territoire)</h3>
+                <span id="bucket-reg-count" class="badge">0</span>
+              </div>
+              <div id="bucket-reg-list" class="sorted-chips"></div>
+            </div>
+            <div class="bucket-card bucket-comm">
+              <div class="row-between">
+                <h3 class="subhead">Communautés (Personnes)</h3>
+                <span id="bucket-comm-count" class="badge">0</span>
+              </div>
+              <div id="bucket-comm-list" class="sorted-chips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉPREUVE 4 : DEVINETTES -->
+      <div id="stage-4" class="card stack-lg hidden">
+        <div class="row-between">
+          <div>
+            <div class="kicker">Épreuve 4 sur 4</div>
+            <h2 class="section-title">Les <em>devinettes</em> du géographe</h2>
+          </div>
+          <span id="riddle-counter" class="tag">Devinette 1 / 6</span>
+        </div>
+
+        <div id="riddle-body" class="stack-md"></div>
+      </div>
+
+      <!-- ÉCRAN DE BILAN FINAL -->
+      <div id="stage-5" class="hero-panel stack-lg hidden">
+        <div class="stack-sm">
+          <span class="badge">
+            <span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
+            Partie terminée !
+          </span>
+          <h2 class="display">Bravo <em id="final-player-name">Champion</em> !</h2>
+          <p id="final-verdict" class="muted"></p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kicker">Score total</span>
+            <div class="kpi-val accent"><span id="final-score">0</span> / 34</div>
+            <span id="final-accuracy" class="muted">0 % de réussite</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker">Épreuve 1 · Quiz</span>
+            <div class="kpi-val"><span id="final-s1">0</span> / 8</div>
+            <span class="muted">Géographie &amp; Vrai/Faux</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker">Épreuve 2 · Carte</span>
+            <div class="kpi-val"><span id="final-s2">0</span> / 10</div>
+            <span class="muted">Provinces &amp; Chefs-lieux</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker">Épreuve 3 · Tri</span>
+            <div class="kpi-val"><span id="final-s3">0</span> / 10</div>
+            <span class="muted">Régions vs Communautés</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker">Épreuve 4 · Devinettes</span>
+            <div class="kpi-val"><span id="final-s4">0</span> / 6</div>
+            <span class="muted">Énigmes géographiques</span>
+          </div>
+        </div>
+
+        <div class="row-wrap">
+          <button type="button" class="btn btn-primary" onclick="switchView('leaderboard')">
+            <span class="material-symbols-outlined" aria-hidden="true">trophy</span>
+            <span>Voir le tableau des scores</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="restartSamePlayer()">
+            <span class="material-symbols-outlined" aria-hidden="true">replay</span>
+            <span>Rejouer une partie</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="switchView('home')">
+            <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+            <span>Nouveau joueur</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MÉMO GÉO (CARTE MENTALE) -->
+    <section id="view-memo" class="card stack-lg hidden">
+      <div class="row-between">
+        <div>
+          <div class="kicker">Carte mentale de révision</div>
+          <h2 class="section-title">L’essentiel sur la <em>Belgique</em></h2>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="returnFromMemo()">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Retour au jeu</span>
+        </button>
+      </div>
+
+      <div class="memo-grid">
+        <div class="memo-box">
+          <h3 class="subhead">Géographie &amp; Frontières</h3>
+          <ul>
+            <li>Pays d’Europe, bordé au Nord par la <strong>mer du Nord</strong>.</li>
+            <li>4 pays limitrophes : <strong>Pays-Bas</strong>, <strong>Allemagne</strong>, <strong>Grand-Duché de Luxembourg</strong>, <strong>France</strong>.</li>
+            <li>Capitale : <strong>Bruxelles</strong>.</li>
+            <li>Plus long cours d’eau : l’<strong>Escaut</strong>.</li>
+            <li><strong>3 langues</strong> officielles : français, néerlandais (flamand), allemand.</li>
+          </ul>
+        </div>
+
+        <div class="memo-box">
+          <h3 class="subhead">Les 3 Régions (Territoire)</h3>
+          <ul>
+            <li><strong>Région flamande</strong> (Nord) : 5 provinces — 13 626 km², ~497 hab./km².</li>
+            <li><strong>Région wallonne</strong> (Sud) : 5 provinces — 16 901 km², ~218 hab./km².</li>
+            <li><strong>Région de Bruxelles-Capitale</strong> (Centre) : 162 km², ~7 619 hab./km².</li>
+            <li><strong>Compétences</strong> : économie, emploi, logement, transport, environnement, énergie, tourisme, agriculture, recherche scientifique.</li>
+          </ul>
+        </div>
+
+        <div class="memo-box">
+          <h3 class="subhead">Les 3 Communautés (Personnes)</h3>
+          <ul>
+            <li><strong>Communauté française</strong> (Fédération Wallonie-Bruxelles).</li>
+            <li><strong>Communauté flamande</strong>.</li>
+            <li><strong>Communauté germanophone</strong> (à l’Est, langue allemande).</li>
+            <li><strong>Compétences</strong> : culture, loisirs, sport, enseignement, soins de santé, aide aux personnes, audiovisuel.</li>
+          </ul>
+        </div>
+
+        <div class="memo-box">
+          <h3 class="subhead">5 Provinces flamandes &amp; chefs-lieux</h3>
+          <ul>
+            <li>Flandre occidentale → <strong>Bruges</strong></li>
+            <li>Flandre orientale → <strong>Gand</strong></li>
+            <li>Anvers → <strong>Anvers</strong> (la plus peuplée)</li>
+            <li>Brabant flamand → <strong>Louvain</strong></li>
+            <li>Limbourg → <strong>Hasselt</strong></li>
+          </ul>
+        </div>
+
+        <div class="memo-box">
+          <h3 class="subhead">5 Provinces wallonnes &amp; chefs-lieux</h3>
+          <ul>
+            <li>Hainaut → <strong>Mons</strong></li>
+            <li>Brabant wallon → <strong>Wavre</strong></li>
+            <li>Namur → <strong>Namur</strong></li>
+            <li>Liège → <strong>Liège</strong></li>
+            <li>Luxembourg → <strong>Arlon</strong> (la plus grande en superficie)</li>
+          </ul>
+        </div>
+
+        <div class="memo-box">
+          <h3 class="subhead">Lieux célèbres à retenir</h3>
+          <ul>
+            <li><strong>Région flamande</strong> : Plopsaland De Panne, Le Steen (Anvers), Parc de Tervueren, Mine de Beringen, Alost, Louvain.</li>
+            <li><strong>Région wallonne</strong> : Pairi Daiza, Walibi, Dinant, Durbuy, Montagne de Bueren (Liège), Bastogne War Museum.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TABLEAU DES SCORES (LEADERBOARD) -->
+    <section id="view-leaderboard" class="stack-lg hidden">
+      <div class="hero-panel stack-md">
+        <div class="row-between">
+          <div class="stack-sm">
+            <span class="badge">
+              <span class="material-symbols-outlined" aria-hidden="true">leaderboard</span>
+              Suivi des performances
+            </span>
+            <h2 class="display">Tableau des <em>scores</em></h2>
+            <p class="muted">Consulte les résultats enregistrés au fil des parties par tous les joueurs et compare les scores par épreuve.</p>
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="btn btn-primary" onclick="switchView('home')">
+              <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+              <span>Nouvelle partie</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="lb-kpis" class="kpi-grid"></div>
+      </div>
+
+      <div class="card stack-md">
+        <div class="controls-bar">
+          <div class="controls-inputs">
+            <div class="field">
+              <label for="lb-filter-player">Filtrer par joueur ou classe</label>
+              <input id="lb-filter-player" class="input-pill" type="search" placeholder="Rechercher un prénom..." oninput="renderLeaderboard()">
+            </div>
+            <div class="field">
+              <label for="lb-sort-by">Trier les résultats</label>
+              <select id="lb-sort-by" class="select-pill" onchange="renderLeaderboard()">
+                <option value="score-desc">Meilleur score d’abord</option>
+                <option value="date-desc">Parties les plus récentes</option>
+                <option value="accuracy-desc">Meilleure précision (%)</option>
+                <option value="name-asc">Nom du joueur (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-wrap">
+            <button type="button" id="export-csv-btn" class="btn btn-soft" onclick="exportLeaderboardCSV()">
+              <span class="material-symbols-outlined" aria-hidden="true">download</span>
+              <span>Exporter en CSV</span>
+            </button>
+            <button type="button" id="reset-lb-btn" class="btn btn-quiet" onclick="resetLeaderboard(this)">
+              <span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span>
+              <span>Effacer l’historique</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="lb-content"></div>
+      </div>
+    </section>
+
+    <footer class="muted" style="text-align: center; padding-bottom: var(--space-lg); font-size: var(--label-size);">
+      Sources pédagogiques : Carte mentale « La Belgique (provinces, régions, communautés) », fiches d’exercices géographiques et synthèse démographique (Statbel, 2023).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUIZ_QUESTIONS = [
+      {
+        prompt: `Sur quel continent se situe la Belgique et quelle mer la borde au Nord ?`,
+        options: [
+          `Continent européen, bordée par la mer du Nord`,
+          `Continent européen, bordée par la mer Méditerranée`,
+          `Continent asiatique, bordée par la mer du Nord`,
+          `Continent européen, sans aucun accès à la mer`
+        ],
+        correctIndex: 0,
+        explanation: `La Belgique est un pays d’Europe bordé au Nord par la mer du Nord.`
+      },
+      {
+        prompt: `Quels sont les quatre pays limitrophes de la Belgique ?`,
+        options: [
+          `Pays-Bas, Allemagne, Grand-Duché de Luxembourg et France`,
+          `Pays-Bas, Suisse, Allemagne et France`,
+          `Royaume-Uni, Pays-Bas, France et Allemagne`,
+          `France, Espagne, Allemagne et Grand-Duché de Luxembourg`
+        ],
+        correctIndex: 0,
+        explanation: `La Belgique partage ses frontières avec les Pays-Bas, l’Allemagne, le Grand-Duché de Luxembourg et la France.`
+      },
+      {
+        prompt: `Combien la Belgique compte-t-elle de régions et de provinces ?`,
+        options: [
+          `3 régions et 10 provinces (5 flamandes et 5 wallonnes)`,
+          `4 régions et 10 provinces (6 flamandes et 4 wallonnes)`,
+          `3 régions et 11 provinces (6 flamandes et 5 wallonnes)`,
+          `2 régions et 9 provinces`
+        ],
+        correctIndex: 0,
+        explanation: `La Belgique compte 3 régions (flamande, wallonne, Bruxelles-Capitale) et 10 provinces : 5 en Flandre et 5 en Wallonie.`
+      },
+      {
+        prompt: `Vrai ou Faux : « La Fédération Wallonie-Bruxelles est une Région. »`,
+        options: [
+          `Faux — c’est une Communauté (la Communauté française)`,
+          `Vrai — c’est une des trois Régions belges`
+        ],
+        correctIndex: 0,
+        explanation: `Faux ! La Fédération Wallonie-Bruxelles est une Communauté (compétente pour la culture, l’enseignement, la santé…).`
+      },
+      {
+        prompt: `Quelle est la plus grande province de Belgique en superficie, et quelle est la plus peuplée ?`,
+        options: [
+          `Plus grande : Luxembourg · Plus peuplée : Anvers`,
+          `Plus grande : Hainaut · Plus peuplée : Brabant wallon`,
+          `Plus grande : Liège · Plus peuplée : Namur`,
+          `Plus grande : Flandre occidentale · Plus peuplée : Limbourg`
+        ],
+        correctIndex: 0,
+        explanation: `La province de Luxembourg est la plus étendue, tandis qu’Anvers est la province la plus peuplée.`
+      },
+      {
+        prompt: `Si tu veux aller en France depuis la Belgique, par quelle province ne peux-tu PAS passer ?`,
+        options: [
+          `La province du Limbourg`,
+          `La province du Hainaut`,
+          `La province du Luxembourg`,
+          `La Flandre occidentale`
+        ],
+        correctIndex: 0,
+        explanation: `Le Limbourg se situe au Nord-Est (frontière avec les Pays-Bas). Pour aller en France, on passe par la Flandre occidentale, le Hainaut, Namur ou le Luxembourg.`
+      },
+      {
+        prompt: `Où se situent Pairi Daiza, Dinant, Walibi et la Montagne de Bueren ?`,
+        options: [
+          `En Région wallonne`,
+          `En Région flamande`,
+          `En Région de Bruxelles-Capitale`
+        ],
+        correctIndex: 0,
+        explanation: `Tous ces sites célèbres se trouvent en Région wallonne (Hainaut, Namur, Brabant wallon et Liège).`
+      },
+      {
+        prompt: `Selon les données démographiques (2023), quelle région a la plus petite surface (162 km²) mais la densité de population la plus élevée (7 619 hab./km²) ?`,
+        options: [
+          `La Région de Bruxelles-Capitale`,
+          `La Région flamande`,
+          `La Région wallonne`
+        ],
+        correctIndex: 0,
+        explanation: `Ce n’est pas la taille qui fait la densité : Bruxelles-Capitale ne mesure que 162 km² mais concentre plus de 7 600 habitants par km² !`
+      }
+    ];
+
+    const PROVINCES_DATA = [
+      { id: `flandre-occ`, name: `Flandre occidentale`, region: `Région flamande`, cheflieu: `Bruges` },
+      { id: `flandre-ori`, name: `Flandre orientale`, region: `Région flamande`, cheflieu: `Gand` },
+      { id: `anvers`, name: `Anvers`, region: `Région flamande`, cheflieu: `Anvers` },
+      { id: `brabant-flamand`, name: `Brabant flamand`, region: `Région flamande`, cheflieu: `Louvain` },
+      { id: `limbourg`, name: `Limbourg`, region: `Région flamande`, cheflieu: `Hasselt` },
+      { id: `hainaut`, name: `Hainaut`, region: `Région wallonne`, cheflieu: `Mons` },
+      { id: `brabant-wallon`, name: `Brabant wallon`, region: `Région wallonne`, cheflieu: `Wavre` },
+      { id: `namur`, name: `Namur`, region: `Région wallonne`, cheflieu: `Namur` },
+      { id: `liege`, name: `Liège`, region: `Région wallonne`, cheflieu: `Liège` },
+      { id: `luxembourg`, name: `Luxembourg`, region: `Région wallonne`, cheflieu: `Arlon` }
+    ];
+
+    const ALL_CHEFS_LIEUX = [
+      `Anvers`, `Arlon`, `Bruges`, `Gand`, `Hasselt`,
+      `Liège`, `Louvain`, `Mons`, `Namur`, `Wavre`
+    ];
+
+    const COMPETENCIES_DATA = [
+      { label: `Les transports`, owner: `region`, hint: `Routes, bus et trains sur le territoire.` },
+      { label: `L’enseignement`, owner: `communaute`, hint: `Écoles et programmes selon la langue.` },
+      { label: `L’économie et l’emploi`, owner: `region`, hint: `Entreprises et travail dans la zone.` },
+      { label: `La culture et les loisirs`, owner: `communaute`, hint: `Musées, bibliothèques et activités culturelles.` },
+      { label: `Le logement`, owner: `region`, hint: `Habitations et urbanisme sur le territoire.` },
+      { label: `Les soins de santé`, owner: `communaute`, hint: `Prévention et santé des personnes.` },
+      { label: `La conservation de la nature`, owner: `region`, hint: `Forêts, rivières et environnement.` },
+      { label: `Le sport`, owner: `communaute`, hint: `Clubs sportifs et activités pour les habitants.` },
+      { label: `L’agriculture et le tourisme`, owner: `region`, hint: `Champs, fermes et accueil touristique.` },
+      { label: `L’aide aux personnes et l’audiovisuel`, owner: `communaute`, hint: `Soutien social, télévision et radio.` }
+    ];
+
+    const RIDDLES_DATA = [
+      {
+        clue: `Je suis la province qui a pour frontières à la fois la France et le Grand-Duché de Luxembourg.`,
+        hint: `Mon chef-lieu est Arlon et je suis la plus grande province du pays.`,
+        options: [`Province de Luxembourg`, `Province de Namur`, `Province de Liège`, `Province du Hainaut`],
+        correctIndex: 0,
+        explanation: `La province de Luxembourg se situe au Sud-Est et touche la France ainsi que le Grand-Duché de Luxembourg.`
+      },
+      {
+        clue: `Dans ma communauté, on parle allemand.`,
+        hint: `Je me situe à l’Est du pays, dans la province de Liège.`,
+        options: [`La Communauté germanophone`, `La Communauté flamande`, `La Fédération Wallonie-Bruxelles`, `La Région wallonne`],
+        correctIndex: 0,
+        explanation: `La Communauté germanophone regroupe les citoyens de langue allemande à l’Est de la Belgique.`
+      },
+      {
+        clue: `Je suis le plus long cours d’eau de Belgique.`,
+        hint: `Je traverse notamment Tournai, Gand et Anvers avant de rejoindre la mer du Nord.`,
+        options: [`L’Escaut`, `La Meuse`, `La Sambre`, `La Senne`],
+        correctIndex: 0,
+        explanation: `L’Escaut est le plus long cours d’eau traversant la Belgique.`
+      },
+      {
+        clue: `Je suis la région située au Sud de la Belgique.`,
+        hint: `Je regroupe 5 provinces : Hainaut, Brabant wallon, Namur, Liège et Luxembourg.`,
+        options: [`La Région wallonne`, `La Région flamande`, `La Région de Bruxelles-Capitale`, `Le Limbourg`],
+        correctIndex: 0,
+        explanation: `La Région wallonne couvre le Sud du pays, tandis que la Région flamande couvre le Nord.`
+      },
+      {
+        clue: `Je suis la province dont le chef-lieu est Hasselt.`,
+        hint: `On y trouve la mine de Beringen et on y parle néerlandais.`,
+        options: [`Le Limbourg`, `Anvers`, `Le Brabant flamand`, `La Flandre orientale`],
+        correctIndex: 0,
+        explanation: `Hasselt est le chef-lieu de la province du Limbourg, en Région flamande.`
+      },
+      {
+        clue: `Je suis découpée selon le territoire et la recherche scientifique fait partie de mes compétences.`,
+        hint: `Chaque entité de ce type possède son propre gouvernement et son propre parlement (il y en a 3).`,
+        options: [`Une Région`, `Une Province`, `Une Commune`, `Un Chef-lieu`],
+        correctIndex: 0,
+        explanation: `Les 3 Régions sont découpées selon le territoire et gèrent notamment l’économie, l’environnement et la recherche scientifique.`
+      }
+    ];
+
+    const MAX_SCORE = 34;
+
+    let appState = {
+      leaderboard: [],
+      activeSession: null,
+      selectedAvatar: `explore`
+    };
+
+    function createEmptySession(name, group, avatar) {
+      return {
+        id: `run_` + Date.now(),
+        playerName: name,
+        playerGroup: group,
+        avatar: avatar || `explore`,
+        currentStage: 1,
+        streak: 0,
+        recordedToLeaderboard: false,
+        stage1: { index: 0, score: 0, answered: false, lastCorrect: null, done: false },
+        stage2: { targetIndex: 0, score: 0, solvedIds: [], attempts: 0, done: false, lastFeedback: null },
+        stage3: { index: 0, score: 0, regItems: [], commItems: [], lastFeedback: null, done: false },
+        stage4: { index: 0, score: 0, answered: false, showHint: false, lastCorrect: null, done: false }
+      };
+    }
+
+    let previousViewBeforeMemo = `home`;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        console.error(`Erreur de sauvegarde :`, err);
+      }
+    }
+
+    function selectAvatar(avatarId, btnEl) {
+      appState.selectedAvatar = avatarId;
+      const buttons = document.querySelectorAll(`#avatar-picker .avatar-chip`);
+      buttons.forEach(function (b) {
+        b.setAttribute(`aria-pressed`, b === btnEl ? `true` : `false`);
+      });
+    }
+
+    function clearStartError() {
+      const errEl = document.getElementById(`start-error`);
+      const inputEl = document.getElementById(`player-name-input`);
+      if (errEl) errEl.textContent = ``;
+      if (inputEl) inputEl.classList.remove(`input-error`);
+    }
+
+    async function handleStartGame(event) {
+      if (event) event.preventDefault();
+      const nameInput = document.getElementById(`player-name-input`);
+      const groupInput = document.getElementById(`player-group-input`);
+      const errEl = document.getElementById(`start-error`);
+
+      if (!nameInput) return;
+      const rawName = nameInput.value.trim();
+      const rawGroup = groupInput ? groupInput.value.trim() : ``;
+
+      if (rawName.length < 2) {
+        nameInput.classList.add(`input-error`);
+        if (errEl) errEl.textContent = `Entre ton prénom ou ton surnom (au moins 2 lettres) avant de commencer.`;
+        nameInput.focus();
+        return;
+      }
+
+      appState.activeSession = createEmptySession(rawName, rawGroup, appState.selectedAvatar);
+      await persistState();
+      updateHomeResumeBanner();
+      switchView(`game`);
+      renderActiveGame();
+    }
+
+    function resumeActiveGame() {
+      if (!appState.activeSession) return;
+      switchView(`game`);
+      renderActiveGame();
+    }
+
+    async function restartSamePlayer() {
+      if (!appState.activeSession) {
+        switchView(`home`);
+        return;
+      }
+      const s = appState.activeSession;
+      appState.activeSession = createEmptySession(s.playerName, s.playerGroup, s.avatar);
+      await persistState();
+      renderActiveGame();
+    }
+
+    function switchView(viewName) {
+      const views = [`home`, `game`, `memo`, `leaderboard`];
+      if (viewName === `game` && !appState.activeSession) {
+        viewName = `home`;
+        const errEl = document.getElementById(`start-error`);
+        const nameInput = document.getElementById(`player-name-input`);
+        if (errEl) errEl.textContent = `Saisis d’abord ton prénom et ton nom pour lancer une partie !`;
+        if (nameInput) nameInput.focus();
+      }
+
+      if (viewName !== `memo`) {
+        previousViewBeforeMemo = viewName;
+      }
+
+      views.forEach(function (v) {
+        const el = document.getElementById(`view-` + v);
+        const nav = document.getElementById(`nav-` + v);
+        if (el) el.classList.toggle(`hidden`, v !== viewName);
+        if (nav) nav.classList.toggle(`btn-active-nav`, v === viewName);
+      });
+
+      if (viewName === `leaderboard`) {
+        renderLeaderboard();
+      } else if (viewName === `game` && appState.activeSession) {
+        renderActiveGame();
+      }
+    }
+
+    function returnFromMemo() {
+      switchView(previousViewBeforeMemo === `game` && !appState.activeSession ? `home` : previousViewBeforeMemo);
+    }
+
+    function updateHomeResumeBanner() {
+      const resumeBtn = document.getElementById(`resume-btn`);
+      const resumeName = document.getElementById(`resume-name`);
+      if (!resumeBtn || !resumeName) return;
+      if (appState.activeSession && !appState.activeSession.recordedToLeaderboard) {
+        resumeName.textContent = appState.activeSession.playerName;
+        resumeBtn.classList.remove(`hidden`);
+      } else {
+        resumeBtn.classList.add(`hidden`);
+      }
+    }
+
+    function updateLeaderboardCountBadge() {
+      const el = document.getElementById(`leaderboard-count`);
+      if (el) el.textContent = String(appState.leaderboard.length);
+    }
+
+    function getTotalScore(s) {
+      if (!s) return 0;
+      return s.stage1.score + s.stage2.score + s.stage3.score + s.stage4.score;
+    }
+
+    function handleMapKey(event, provId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectMapProvince(provId);
+      }
+    }
+
+    function renderActiveGame() {
+      const s = appState.activeSession;
+      if (!s) return;
+
+      const nameEl = document.getElementById(`hud-player-name`);
+      const groupEl = document.getElementById(`hud-player-group`);
+      const avatarEl = document.getElementById(`hud-avatar`);
+      const scoreEl = document.getElementById(`hud-score`);
+      const streakEl = document.getElementById(`hud-streak`);
+      const fillEl = document.getElementById(`hud-progress-fill`);
+
+      if (nameEl) nameEl.textContent = s.playerName;
+      if (avatarEl) avatarEl.textContent = s.avatar || `explore`;
+      if (groupEl) {
+        if (s.playerGroup) {
+          groupEl.textContent = s.playerGroup;
+          groupEl.classList.remove(`hidden`);
+        } else {
+          groupEl.classList.add(`hidden`);
+        }
+      }
+      if (scoreEl) scoreEl.textContent = String(getTotalScore(s));
+      if (streakEl) streakEl.textContent = String(s.streak);
+
+      const doneUnits = (s.stage1.done ? 8 : s.stage1.index) +
+        s.stage2.solvedIds.length +
+        s.stage3.index +
+        (s.stage4.done ? 6 : s.stage4.index);
+      const pct = Math.min(100, Math.round((doneUnits / MAX_SCORE) * 100));
+      if (fillEl) fillEl.style.width = pct + `%`;
+
+      for (let i = 1; i <= 5; i++) {
+        const panel = document.getElementById(`stage-` + i);
+        const tab = document.getElementById(`tab-stage-` + i);
+        if (panel) panel.classList.toggle(`hidden`, s.currentStage !== i);
+        if (tab) {
+          tab.classList.toggle(`is-active`, s.currentStage === i);
+          const stageDone = (i === 1 && s.stage1.done) ||
+            (i === 2 && s.stage2.done) ||
+            (i === 3 && s.stage3.done) ||
+            (i === 4 && s.stage4.done);
+          tab.classList.toggle(`is-done`, stageDone && s.currentStage !== i);
+        }
+      }
+
+      if (s.currentStage === 1) renderStage1();
+      else if (s.currentStage === 2) renderStage2();
+      else if (s.currentStage === 3) renderStage3();
+      else if (s.currentStage === 4) renderStage4();
+      else if (s.currentStage === 5) renderStage5();
+    }
+
+    async function goToStage(stageNum) {
+      if (!appState.activeSession) return;
+      appState.activeSession.currentStage = stageNum;
+      if (stageNum === 5) {
+        await recordSessionToLeaderboardIfReady();
+      } else {
+        await persistState();
+      }
+      renderActiveGame();
+    }
+
+    /* ---------------- STAGE 1: QUIZ ---------------- */
+    function renderStage1() {
+      const s = appState.activeSession;
+      const body = document.getElementById(`quiz-body`);
+      const counter = document.getElementById(`quiz-counter`);
+      if (!s || !body) return;
+
+      if (s.stage1.done) {
+        if (counter) counter.textContent = `Épreuve terminée`;
+        body.innerHTML = `
+          <div class="feedback-box feedback-ok">
+            <div>
+              <strong>Bravo ! Tu as terminé le Quiz Éclair avec ${s.stage1.score} / ${QUIZ_QUESTIONS.length} points.</strong>
+              <p class="muted">Passe maintenant à la carte interactive des provinces et chefs-lieux.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="goToStage(2)">
+              <span>Épreuve 2 : Carte &amp; Chefs-lieux</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const qIndex = s.stage1.index;
+      const q = QUIZ_QUESTIONS[qIndex];
+      if (counter) counter.textContent = `Question ` + (qIndex + 1) + ` / ` + QUIZ_QUESTIONS.length;
+
+      let optionsHtml = `<div class="options-grid">`;
+      q.options.forEach(function (opt, idx) {
+        let cls = `option-btn`;
+        let icon = ``;
+        if (s.stage1.answered) {
+          if (idx === q.correctIndex) {
+            cls += ` is-correct`;
+            icon = `<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>`;
+          } else if (idx === s.stage1.chosenIndex) {
+            cls += ` is-wrong`;
+            icon = `<span class="material-symbols-outlined" aria-hidden="true">cancel</span>`;
+          }
+        }
+        const disabledAttr = s.stage1.answered ? `disabled` : ``;
+        optionsHtml += `<button type="button" class="${cls}" ${disabledAttr} onclick="answerStage1(${idx})"><span>${opt}</span>${icon}</button>`;
+      });
+      optionsHtml += `</div>`;
+
+      let feedbackHtml = ``;
+      if (s.stage1.answered) {
+        const isOk = s.stage1.lastCorrect;
+        const nextLabel = qIndex + 1 < QUIZ_QUESTIONS.length ? `Question suivante` : `Passer à la carte des provinces`;
+        feedbackHtml = `
+          <div class="feedback-box ${isOk ? `feedback-ok` : `feedback-ko`}">
+            <div>
+              <strong>${isOk ? `Exact ! +1 point` : `Oups, pas tout à fait !`}</strong>
+              <p class="muted">${q.explanation}</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="nextStage1()">
+              <span>${nextLabel}</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `<h3 class="subhead">${q.prompt}</h3>` + optionsHtml + feedbackHtml;
+    }
+
+    async function answerStage1(choiceIdx) {
+      const s = appState.activeSession;
+      if (!s || s.stage1.answered || s.stage1.done) return;
+      const q = QUIZ_QUESTIONS[s.stage1.index];
+      const isOk = choiceIdx === q.correctIndex;
+      s.stage1.answered = true;
+      s.stage1.chosenIndex = choiceIdx;
+      s.stage1.lastCorrect = isOk;
+      if (isOk) {
+        s.stage1.score += 1;
+        s.streak += 1;
+      } else {
+        s.streak = 0;
+      }
+      await persistState();
+      renderActiveGame();
+    }
+
+    async function nextStage1() {
+      const s = appState.activeSession;
+      if (!s) return;
+      if (s.stage1.index + 1 < QUIZ_QUESTIONS.length) {
+        s.stage1.index += 1;
+        s.stage1.answered = false;
+        s.stage1.lastCorrect = null;
+      } else {
+        s.stage1.done = true;
+        s.currentStage = 2;
+      }
+      await persistState();
+      renderActiveGame();
+    }
+
+    /* ---------------- STAGE 2: MAP & CHEFS-LIEUX ---------------- */
+    function getNextUnsolvedProvinceIndex(solvedIds) {
+      for (let i = 0; i < PROVINCES_DATA.length; i++) {
+        if (solvedIds.indexOf(PROVINCES_DATA[i].id) === -1) return i;
+      }
+      return 0;
+    }
+
+    function renderStage2() {
+      const s = appState.activeSession;
+      if (!s) return;
+      const counter = document.getElementById(`map-counter`);
+      const targetNameEl = document.getElementById(`map-target-name`);
+      const targetRegEl = document.getElementById(`map-target-region`);
+      const btnsEl = document.getElementById(`cheflieu-buttons`);
+      const fbEl = document.getElementById(`map-feedback`);
+
+      if (counter) counter.textContent = s.stage2.solvedIds.length + ` / 10 provinces`;
+
+      const currentTarget = PROVINCES_DATA[s.stage2.targetIndex] || PROVINCES_DATA[0];
+
+      PROVINCES_DATA.forEach(function (prov) {
+        const poly = document.getElementById(`prov-` + prov.id);
+        if (!poly) return;
+        const isSolved = s.stage2.solvedIds.indexOf(prov.id) !== -1;
+        const isTarget = !s.stage2.done && prov.id === currentTarget.id;
+        poly.classList.toggle(`is-done`, isSolved);
+        poly.classList.toggle(`is-target`, isTarget);
+      });
+
+      if (s.stage2.done) {
+        if (targetNameEl) targetNameEl.textContent = `Toutes les provinces trouvées !`;
+        if (targetRegEl) targetRegEl.textContent = `Score de la carte : ` + s.stage2.score + ` / 10 (réussites du premier coup).`;
+        if (btnsEl) btnsEl.innerHTML = ``;
+        if (fbEl) {
+          fbEl.innerHTML = `
+            <div class="feedback-box feedback-ok">
+              <div>
+                <strong>Super travail sur la carte !</strong>
+                <p class="muted">Tu connais maintenant les 10 provinces et leurs chefs-lieux.</p>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="goToStage(3)">
+                <span>Épreuve 3 : Régions vs Communautés</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      if (targetNameEl) targetNameEl.textContent = currentTarget.name;
+      if (targetRegEl) targetRegEl.textContent = currentTarget.region + ` — Clique sur son chef-lieu (ou choisis une autre province sur la carte) :`;
+
+      if (btnsEl) {
+        let html = ``;
+        ALL_CHEFS_LIEUX.forEach(function (city) {
+          const alreadyUsed = PROVINCES_DATA.some(function (p) {
+            return p.cheflieu === city && s.stage2.solvedIds.indexOf(p.id) !== -1;
+          });
+          const disabledAttr = alreadyUsed ? `disabled` : ``;
+          html += `<button type="button" class="option-btn" ${disabledAttr} onclick="guessChefLieu('${city}')"><span>${city}</span></button>`;
+        });
+        btnsEl.innerHTML = html;
+      }
+
+      if (fbEl) {
+        if (s.stage2.lastFeedback) {
+          const ok = s.stage2.lastFeedback.ok;
+          fbEl.innerHTML = `
+            <div class="feedback-box ${ok ? `feedback-ok` : `feedback-ko`}">
+              <div>
+                <strong>${s.stage2.lastFeedback.title}</strong>
+                <p class="muted">${s.stage2.lastFeedback.msg}</p>
+              </div>
+            </div>
+          `;
+        } else {
+          fbEl.innerHTML = ``;
+        }
+      }
+    }
+
+    async function selectMapProvince(provId) {
+      const s = appState.activeSession;
+      if (!s || s.stage2.done) return;
+      if (s.stage2.solvedIds.indexOf(provId) !== -1) return;
+      const idx = PROVINCES_DATA.findIndex(function (p) { return p.id === provId; });
+      if (idx !== -1) {
+        s.stage2.targetIndex = idx;
+        s.stage2.hadErrorOnCurrent = false;
+        s.stage2.lastFeedback = null;
+        await persistState();
+        renderStage2();
+      }
+    }
+
+    async function guessChefLieu(city) {
+      const s = appState.activeSession;
+      if (!s || s.stage2.done) return;
+      const target = PROVINCES_DATA[s.stage2.targetIndex];
+      if (!target) return;
+
+      if (city === target.cheflieu) {
+        s.stage2.solvedIds.push(target.id);
+        if (!s.stage2.hadErrorOnCurrent) {
+          s.stage2.score += 1;
+          s.streak += 1;
+        }
+        s.stage2.hadErrorOnCurrent = false;
+        s.stage2.lastFeedback = {
+          ok: true,
+          title: `Bravo ! ${target.name} → ${city}`,
+          msg: `C’est bien le chef-lieu de la province de ${target.name}.`
+        };
+
+        if (s.stage2.solvedIds.length >= PROVINCES_DATA.length) {
+          s.stage2.done = true;
+        } else {
+          s.stage2.targetIndex = getNextUnsolvedProvinceIndex(s.stage2.solvedIds);
+        }
+      } else {
+        s.stage2.hadErrorOnCurrent = true;
+        s.streak = 0;
+        s.stage2.lastFeedback = {
+          ok: false,
+          title: `Pas tout à fait !`,
+          msg: `${city} n’est pas le chef-lieu de ${target.name}. Essaie encore !`
+        };
+      }
+
+      await persistState();
+      renderActiveGame();
+    }
+
+    /* ---------------- STAGE 3: SORTING COMPETENCIES ---------------- */
+    function renderStage3() {
+      const s = appState.activeSession;
+      if (!s) return;
+      const counter = document.getElementById(`sorter-counter`);
+      const cardArea = document.getElementById(`sorter-card-area`);
+      const regCount = document.getElementById(`bucket-reg-count`);
+      const commCount = document.getElementById(`bucket-comm-count`);
+      const regList = document.getElementById(`bucket-reg-list`);
+      const commList = document.getElementById(`bucket-comm-list`);
+
+      if (counter) counter.textContent = s.stage3.index + ` / ` + COMPETENCIES_DATA.length + ` classées`;
+      if (regCount) regCount.textContent = String(s.stage3.regItems.length);
+      if (commCount) commCount.textContent = String(s.stage3.commItems.length);
+
+      if (regList) {
+        regList.innerHTML = s.stage3.regItems.map(function (item) {
+          return `<span class="tag tag-sky">${item}</span>`;
+        }).join(``);
+      }
+      if (commList) {
+        commList.innerHTML = s.stage3.commItems.map(function (item) {
+          return `<span class="tag">${item}</span>`;
+        }).join(``);
+      }
+
+      if (!cardArea) return;
+
+      if (s.stage3.done) {
+        cardArea.innerHTML = `
+          <div class="stack-sm">
+            <span class="tag tag-positive">Tri terminé : ${s.stage3.score} / ${COMPETENCIES_DATA.length}</span>
+            <h3 class="section-title">Toutes les compétences sont rangées !</h3>
+            <p class="muted">En route pour la dernière épreuve : les 6 devinettes du géographe.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="goToStage(4)">
+            <span>Épreuve 4 : Les Devinettes</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        `;
+        return;
+      }
+
+      const current = COMPETENCIES_DATA[s.stage3.index];
+      let fbHtml = ``;
+      if (s.stage3.lastFeedback) {
+        const ok = s.stage3.lastFeedback.ok;
+        fbHtml = `<div class="badge" style="background: ${ok ? `var(--positive-container)` : `var(--error-container)`}; color: ${ok ? `var(--positive)` : `var(--error)`};">${s.stage3.lastFeedback.msg}</div>`;
+      }
+
+      cardArea.innerHTML = `
+        <div class="kicker">Compétence ${s.stage3.index + 1} sur ${COMPETENCIES_DATA.length}</div>
+        <h3 class="section-title">${current.label}</h3>
+        <p class="muted">${current.hint}</p>
+        <div class="sorter-actions">
+          <button type="button" class="btn btn-primary" onclick="sortCompetency('region')">
+            <span class="material-symbols-outlined" aria-hidden="true">public</span>
+            <span>Compétence d’une Région</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="sortCompetency('communaute')">
+            <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+            <span>Compétence d’une Communauté</span>
+          </button>
+        </div>
+        ${fbHtml}
+      `;
+    }
+
+    async function sortCompetency(chosenOwner) {
+      const s = appState.activeSession;
+      if (!s || s.stage3.done) return;
+      const item = COMPETENCIES_DATA[s.stage3.index];
+      const isOk = chosenOwner === item.owner;
+
+      if (item.owner === `region`) {
+        s.stage3.regItems.push(item.label);
+      } else {
+        s.stage3.commItems.push(item.label);
+      }
+
+      if (isOk) {
+        s.stage3.score += 1;
+        s.streak += 1;
+        s.stage3.lastFeedback = { ok: true, msg: `Bien joué ! « ` + item.label + ` » est bien rangé.` };
+      } else {
+        s.streak = 0;
+        const trueLabel = item.owner === `region` ? `Région (territoire)` : `Communauté (personnes)`;
+        s.stage3.lastFeedback = { ok: false, msg: `Attention : « ` + item.label + ` » relève d’une ` + trueLabel + `.` };
+      }
+
+      s.stage3.index += 1;
+      if (s.stage3.index >= COMPETENCIES_DATA.length) {
+        s.stage3.done = true;
+      }
+
+      await persistState();
+      renderActiveGame();
+    }
+
+    /* ---------------- STAGE 4: RIDDLES ---------------- */
+    function renderStage4() {
+      const s = appState.activeSession;
+      const body = document.getElementById(`riddle-body`);
+      const counter = document.getElementById(`riddle-counter`);
+      if (!s || !body) return;
+
+      if (s.stage4.done) {
+        if (counter) counter.textContent = `Épreuve terminée`;
+        body.innerHTML = `
+          <div class="feedback-box feedback-ok">
+            <div>
+              <strong>Dernière épreuve réussie : ${s.stage4.score} / ${RIDDLES_DATA.length} points !</strong>
+              <p class="muted">Découvre ton bilan final et enregistre ton score dans le classement.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="goToStage(5)">
+              <span>Voir mon bilan final</span>
+              <span class="material-symbols-outlined" aria-hidden="true">emoji_events</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const rIdx = s.stage4.index;
+      const r = RIDDLES_DATA[rIdx];
+      if (counter) counter.textContent = `Devinette ` + (rIdx + 1) + ` / ` + RIDDLES_DATA.length;
+
+      let hintHtml = ``;
+      if (s.stage4.showHint) {
+        hintHtml = `<div class="memo-box"><strong>Indice :</strong> ${r.hint}</div>`;
+      } else if (!s.stage4.answered) {
+        hintHtml = `<div><button type="button" class="btn btn-soft" onclick="revealRiddleHint()"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span><span>Afficher un indice</span></button></div>`;
+      }
+
+      let optionsHtml = `<div class="options-grid">`;
+      r.options.forEach(function (opt, idx) {
+        let cls = `option-btn`;
+        let icon = ``;
+        if (s.stage4.answered) {
+          if (idx === r.correctIndex) {
+            cls += ` is-correct`;
+            icon = `<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>`;
+          } else if (idx === s.stage4.chosenIndex) {
+            cls += ` is-wrong`;
+            icon = `<span class="material-symbols-outlined" aria-hidden="true">cancel</span>`;
+          }
+        }
+        const disabledAttr = s.stage4.answered ? `disabled` : ``;
+        optionsHtml += `<button type="button" class="${cls}" ${disabledAttr} onclick="answerStage4(${idx})"><span>${opt}</span>${icon}</button>`;
+      });
+      optionsHtml += `</div>`;
+
+      let feedbackHtml = ``;
+      if (s.stage4.answered) {
+        const isOk = s.stage4.lastCorrect;
+        const btnLabel = rIdx + 1 < RIDDLES_DATA.length ? `Devinette suivante` : `Terminer et enregistrer mon score`;
+        feedbackHtml = `
+          <div class="feedback-box ${isOk ? `feedback-ok` : `feedback-ko`}">
+            <div>
+              <strong>${isOk ? `Trouvé ! +1 point` : `Raté pour cette énigme !`}</strong>
+              <p class="muted">${r.explanation}</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="nextStage4()">
+              <span>${btnLabel}</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `<div class="memo-box"><h3 class="subhead">« ${r.clue} »</h3></div>` + hintHtml + optionsHtml + feedbackHtml;
+    }
+
+    async function revealRiddleHint() {
+      const s = appState.activeSession;
+      if (!s) return;
+      s.stage4.showHint = true;
+      await persistState();
+      renderStage4();
+    }
+
+    async function answerStage4(choiceIdx) {
+      const s = appState.activeSession;
+      if (!s || s.stage4.answered || s.stage4.done) return;
+      const r = RIDDLES_DATA[s.stage4.index];
+      const isOk = choiceIdx === r.correctIndex;
+      s.stage4.answered = true;
+      s.stage4.chosenIndex = choiceIdx;
+      s.stage4.lastCorrect = isOk;
+      if (isOk) {
+        s.stage4.score += 1;
+        s.streak += 1;
+      } else {
+        s.streak = 0;
+      }
+      await persistState();
+      renderActiveGame();
+    }
+
+    async function nextStage4() {
+      const s = appState.activeSession;
+      if (!s) return;
+      if (s.stage4.index + 1 < RIDDLES_DATA.length) {
+        s.stage4.index += 1;
+        s.stage4.answered = false;
+        s.stage4.showHint = false;
+        s.stage4.lastCorrect = null;
+        await persistState();
+      } else {
+        s.stage4.done = true;
+        s.currentStage = 5;
+        await recordSessionToLeaderboardIfReady();
+      }
+      renderActiveGame();
+    }
+
+    /* ---------------- STAGE 5: SUMMARY & RECORDING ---------------- */
+    async function recordSessionToLeaderboardIfReady() {
+      const s = appState.activeSession;
+      if (!s || s.recordedToLeaderboard) return;
+
+      const total = getTotalScore(s);
+      const accuracy = Math.round((total / MAX_SCORE) * 100);
+      const entry = {
+        id: s.id,
+        playerName: s.playerName,
+        playerGroup: s.playerGroup || `—`,
+        avatar: s.avatar || `explore`,
+        score: total,
+        maxScore: MAX_SCORE,
+        accuracy: accuracy,
+        s1: s.stage1.score,
+        s2: s.stage2.score,
+        s3: s.stage3.score,
+        s4: s.stage4.score,
+        playedAt: new Date().toISOString()
+      };
+
+      appState.leaderboard.push(entry);
+      s.recordedToLeaderboard = true;
+      updateLeaderboardCountBadge();
+      updateHomeResumeBanner();
+      await persistState();
+    }
+
+    function renderStage5() {
+      const s = appState.activeSession;
+      if (!s) return;
+      const total = getTotalScore(s);
+      const pct = Math.round((total / MAX_SCORE) * 100);
+
+      const setTxt = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+
+      setTxt(`final-player-name`, s.playerName);
+      setTxt(`final-score`, total);
+      setTxt(`final-accuracy`, pct + ` % de réussite`);
+      setTxt(`final-s1`, s.stage1.score);
+      setTxt(`final-s2`, s.stage2.score);
+      setTxt(`final-s3`, s.stage3.score);
+      setTxt(`final-s4`, s.stage4.score);
+
+      const verdictEl = document.getElementById(`final-verdict`);
+      if (verdictEl) {
+        if (pct >= 85) {
+          verdictEl.textContent = `Mention Très Bien : tu maîtrises la géographie politique de la Belgique comme un véritable expert ! Ton score est enregistré au classement.`;
+        } else if (pct >= 60) {
+          verdictEl.textContent = `Beau parcours ! Tu connais déjà bien nos provinces, régions et communautés. Ton score est enregistré au classement.`;
+        } else {
+          verdictEl.textContent = `Bon début ! N’hésite pas à consulter le Mémo Géo et à rejouer pour améliorer ton record dans le classement.`;
+        }
+      }
+    }
+
+    /* ---------------- LEADERBOARD ---------------- */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function formatDateFr(isoString) {
+      try {
+        const d = new Date(isoString);
+        return d.toLocaleDateString(`fr-BE`, { day: `2-digit`, month: `2-digit`, year: `numeric` }) +
+          ` à ` + d.toLocaleTimeString(`fr-BE`, { hour: `2-digit`, minute: `2-digit` });
+      } catch (e) {
+        return `—`;
+      }
+    }
+
+    function renderLeaderboard() {
+      const kpiContainer = document.getElementById(`lb-kpis`);
+      const contentContainer = document.getElementById(`lb-content`);
+      const filterInput = document.getElementById(`lb-filter-player`);
+      const sortSelect = document.getElementById(`lb-sort-by`);
+      const exportBtn = document.getElementById(`export-csv-btn`);
+      const resetBtn = document.getElementById(`reset-lb-btn`);
+
+      updateLeaderboardCountBadge();
+
+      const entries = appState.leaderboard.slice();
+      const totalGames = entries.length;
+      const bestScore = totalGames > 0 ? Math.max.apply(null, entries.map(function (e) { return e.score; })) : 0;
+      const avgScore = totalGames > 0 ? Math.round(entries.reduce(function (acc, e) { return acc + e.score; }, 0) / totalGames) : 0;
+      const uniquePlayers = new Set(entries.map(function (e) { return e.playerName.toLowerCase(); })).size;
+
+      if (kpiContainer) {
+        kpiContainer.innerHTML = `
+          <div class="kpi-card">
+            <span class="kicker">Parties enregistrées</span>
+            <div class="kpi-val">${totalGames}</div>
+            <span class="muted">Sessions complètes</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker">Meilleur score</span>
+            <div class="kpi-val accent">${bestScore} / ${MAX_SCORE}</div>
+            <span class="muted">Record actuel</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker">Score moyen</span>
+            <div class="kpi-val">${avgScore} / ${MAX_SCORE}</div>
+            <span class="muted">Toutes parties confondues</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kicker">Joueurs différents</span>
+            <div class="kpi-val">${uniquePlayers}</div>
+            <span class="muted">Élèves inscrits</span>
+          </div>
+        `;
+      }
+
+      if (exportBtn) exportBtn.disabled = totalGames === 0;
+      if (resetBtn) resetBtn.disabled = totalGames === 0;
+
+      if (!contentContainer) return;
+
+      if (totalGames === 0) {
+        contentContainer.innerHTML = `
+          <div class="memo-box stack-sm" style="text-align: center; padding: var(--space-xl);">
+            <span class="material-symbols-outlined" style="font-size: 2.5rem; color: var(--secondary);" aria-hidden="true">emoji_events</span>
+            <h3 class="subhead">Aucun score enregistré pour le moment</h3>
+            <p class="muted">Entre ton prénom sur l’écran d’accueil et termine les 4 épreuves pour apparaître en tête du classement !</p>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="switchView('home')">Commencer la première partie</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const query = filterInput ? filterInput.value.trim().toLowerCase() : ``;
+      let filtered = entries.filter(function (e) {
+        if (!query) return true;
+        return e.playerName.toLowerCase().indexOf(query) !== -1 ||
+          (e.playerGroup && e.playerGroup.toLowerCase().indexOf(query) !== -1);
+      });
+
+      const sortMode = sortSelect ? sortSelect.value : `score-desc`;
+      filtered.sort(function (a, b) {
+        if (sortMode === `score-desc`) return b.score - a.score || b.accuracy - a.accuracy;
+        if (sortMode === `date-desc`) return new Date(b.playedAt) - new Date(a.playedAt);
+        if (sortMode === `accuracy-desc`) return b.accuracy - a.accuracy || b.score - a.score;
+        if (sortMode === `name-asc`) return a.playerName.localeCompare(b.playerName, `fr`);
+        return 0;
+      });
+
+      if (filtered.length === 0) {
+        contentContainer.innerHTML = `<p class="muted">Aucun joueur ne correspond à la recherche « ${escapeHtml(query)} ».</p>`;
+        return;
+      }
+
+      let rowsHtml = ``;
+      filtered.forEach(function (entry, idx) {
+        const rank = idx + 1;
+        const rankCls = rank === 1 ? `rank-pill rank-1` : rank === 2 ? `rank-pill rank-2` : rank === 3 ? `rank-pill rank-3` : `rank-pill`;
+        rowsHtml += `
+          <tr>
+            <td><span class="${rankCls}">#${rank}</span></td>
+            <td>
+              <div class="row-wrap">
+                <span class="material-symbols-outlined" style="color: var(--primary);" aria-hidden="true">${escapeHtml(entry.avatar || `explore`)}</span>
+                <div>
+                  <strong>${escapeHtml(entry.playerName)}</strong>
+                  <div class="kicker">${escapeHtml(entry.playerGroup || `—`)}</div>
+                </div>
+              </div>
+            </td>
+            <td><strong>${entry.score} / ${entry.maxScore}</strong></td>
+            <td><span class="badge">${entry.accuracy} %</span></td>
+            <td>${entry.s1}/8 · ${entry.s2}/10 · ${entry.s3}/10 · ${entry.s4}/6</td>
+            <td class="muted">${formatDateFr(entry.playedAt)}</td>
+          </tr>
+        `;
+      });
+
+      contentContainer.innerHTML = `
+        <div class="table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Rang</th>
+                <th>Joueur</th>
+                <th>Score</th>
+                <th>Réussite</th>
+                <th>Détail (Quiz · Carte · Tri · Dev.)</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function exportLeaderboardCSV() {
+      if (!appState.leaderboard.length) return;
+      const header = [`Rang`, `Joueur`, `Groupe`, `Score`, `Max`, `Reussite_%`, `Quiz_8`, `Carte_10`, `Competences_10`, `Devinettes_6`, `Date`];
+      const sorted = appState.leaderboard.slice().sort(function (a, b) { return b.score - a.score; });
+      const lines = [header.join(`;`)];
+      sorted.forEach(function (e, i) {
+        const row = [
+          i + 1,
+          `"` + String(e.playerName).replace(/"/g, `""`) + `"`,
+          `"` + String(e.playerGroup || ``).replace(/"/g, `""`) + `"`,
+          e.score,
+          e.maxScore,
+          e.accuracy,
+          e.s1,
+          e.s2,
+          e.s3,
+          e.s4,
+          formatDateFr(e.playedAt)
+        ];
+        lines.push(row.join(`;`));
+      });
+      const csvContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `scores-belgique.csv`
+        });
+      }
+    }
+
+    async function resetLeaderboard(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">warning</span><span>Cliquer encore pour confirmer</span>`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span><span>Effacer l’historique</span>`;
+      appState.leaderboard = [];
+      await persistState();
+      renderLeaderboard();
+    }
+
+    /* ---------------- INIT ---------------- */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.leaderboard)) appState.leaderboard = saved.leaderboard;
+            if (saved.activeSession) appState.activeSession = saved.activeSession;
+            if (saved.selectedAvatar) appState.selectedAvatar = saved.selectedAvatar;
+          }
+        }
+      } catch (err) {
+        console.error(`Erreur au chargement de l'état :`, err);
+      }
+
+      updateLeaderboardCountBadge();
+      updateHomeResumeBanner();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
